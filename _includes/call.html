@@ -1,10 +1,10 @@
 <div class="call">
   <div class="call-box-top">
     {% if site.data.contact.phone %}
-        <div class="call-phone"><strong>Phone: </strong> {{ site.data.contact.phone }} </div>
+        <div class="call-phone"><strong>{% if page.url contains '/es/' %}Teléfono{% else %}Phone{% endif %}: </strong> {{ site.data.contact.phone }} </div>
     {% endif %}
     {% if site.data.contact.email %}
-    <div class="call-email"><strong>Email: </strong>
+    <div class="call-email"><strong>{% if page.url contains '/es/' %}Correo{% else %}Email{% endif %}: </strong>
       <a href="mailto:{{ site.data.contact.email }}">
         {{ site.data.contact.email }}
       </a>
@@ -13,7 +13,11 @@
   </div>
     {% if include.show_button %}
       <div class="call-box-bottom">
-        <a href="{{ site.data.contact.contact_button_link | relative_url }}" class="button">Contact</a>
+        {% if page.url contains '/es/' %}
+          <a href="{{ '/es/contact/' | relative_url }}" class="button">Contacto</a>
+        {% else %}
+          <a href="{{ site.data.contact.contact_button_link | relative_url }}" class="button">Contact</a>
+        {% endif %}
       </div>
     {% endif %}
 </div>

@@ -89,3 +89,18 @@ exclude:
   - LICENSE.md
   - LICENSE
   - README.md
+  # Local tooling, menu previews and temporary stylesheet builds.
+  - scripts/
+  - netlify.toml
+  - builtatlightspeed.json
+  - en_menu.html
+  - es_menu.html
+  - "tmp_style*"
+  - "*.map"
+  # Only the current profile images belong in the public site.
+  - images/team/original/
+  - images/team/angel-a.jpg
+  - images/team/chet.png
+  - images/team/kawina.png
+  - images/team/laura.png
+  - images/team/simpleuser.png

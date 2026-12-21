@@ -1,28 +1,21 @@
 ---
-title: "$500 Scholarship — 2026 Application"
+title: "Scholarship Application"
 date: 2018-12-28T15:14:39+10:00
 weight: 4
 translation_reference: services-apply
 ---
 
-<div class="apply-hero">
-	<div class="apply-hero-badge">Application now live for 2026 season</div>
-	<p class="apply-hero-award"><strong>$500 scholarship</strong> for high school seniors in the La Puente community.</p>
-	<p class="apply-hero-deadline">Deadline: <strong>April 13, 2026 at 11:59 PM PST</strong></p>
-	<div class="apply-hero-cta">
-		<a class="btn btn-apply" href="https://docs.google.com/forms/d/e/1FAIpQLSe7V96vJoANWop7q8lsTw1YI9lj5kQWS--GAzXOx19iXMZrHw/viewform?usp=header" target="_blank" rel="noopener noreferrer">Apply</a>
-	</div>
-</div>
-
-{% include countdown.html %}
+{% include scholarship-hero.html %}
 
 <div class="apply-intro">
-	<p>The Iron Legacy Foundation is now accepting 2026 applications for the Iron Legacy Foundation Scholarship (formerly known as the La Puente Community Scholarship).</p>
+	<p>The Iron Legacy Foundation Scholarship was formerly known as the La Puente Community Scholarship.</p>
 	<p>This $500 scholarship is made possible through donations from community members and generous donors.</p>
 	<p>With a shared commitment to educational opportunity, we aim to help students overcome financial barriers and pursue higher education.</p>
 </div>
 
+{% if site.data.scholarship.application_url %}
 Even if you’re unsure, apply. Your story matters.
+{% endif %}
 
 <div class="faq-accordion">
 	<details class="faq-section" open>
@@ -35,7 +28,7 @@ Even if you’re unsure, apply. Your story matters.
 				<li>Demonstrate financial need (refer to the income chart in the application to determine eligibility)</li>
 				<li>Pursuing post-secondary education (4-year institutions, private colleges, vocational (trade) schools, and community colleges)</li>
 			</ul>
-			<p><strong>Immigration status will not be a deciding factor</strong> because this application is open to all high school seniors residing in La Puente.</p>
+			<p><strong>Immigration status will not be a deciding factor</strong> for high school seniors residing in La Puente.</p>
 			<p>La Puente includes the unincorporated areas of West Puente Valley, Bassett, Avocado Heights, Valinda, and South San Jose Hills. Please refer to the map below and if you live within the red zones you are eligible to apply.</p>
 		</div>
 	</details>
@@ -63,7 +56,7 @@ Even if you’re unsure, apply. Your story matters.
     <details class="faq-section">
     	<summary>Deadline & time</summary>
     	<div class="faq-section-body">
-    		<p>The deadline to apply for this scholarship is <strong>April 13, 2026 at 11:59 PM PST</strong>.</p>
+            <p><strong>{% include scholarship-deadline.html %}</strong></p>
     	</div>
     </details>
 

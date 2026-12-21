@@ -32,25 +32,26 @@
     flex: 1 1 auto;
     ul {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-start;
-      gap: 1rem;
+      justify-content: space-evenly;
+      gap: 0.25rem 0;
       margin: 0;
       padding: 0;
       list-style: none;
 
-      li {
-        a {
-          padding: 0.5rem 0.75rem;
+      @include media-breakpoint-only(lg) {
+        li a {
+          padding-inline: 6px;
         }
       }
+
     }
   }
 
-  .language-toggle,
-  .hamburger {
+  .language-toggle {
     flex: 0 0 auto;
-    margin-left: 0.5rem;
+    margin-left: auto;
   }
 
   .language-toggle .btn {
@@ -82,15 +83,6 @@
     }
     .logo-mobile {
       display: block;
-    }
-    .main-menu {
-      display: none;
-    }
-    .language-toggle {
-      position: static;
-      margin-left: 0.5rem;
-      display: inline-block;
-      margin-top: 0.5rem;
     }
   }
 }

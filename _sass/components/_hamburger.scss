@@ -3,11 +3,12 @@
   outline: none;
   z-index: 30;
   cursor: pointer;
-  @include media-breakpoint-up(md) {
+  @include media-breakpoint-up(lg) {
     display: none;
   }
-  &:focus {
-    outline: none;
+  &:focus-visible {
+    outline: 3px solid $secondary;
+    outline-offset: 2px;
   }
   .hamburger-inner,
   .hamburger-inner::before,
@@ -17,6 +18,9 @@
   .hamburger-inner::after {
     width: 18px;
     right: 0;
+  }
+  .hamburger-inner {
+    margin-top: 0;
   }
   &.is-active {
     .hamburger-inner::after {

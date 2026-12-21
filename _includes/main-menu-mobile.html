@@ -1,4 +1,4 @@
-<div id="main-menu-mobile" class="main-menu-mobile">
+<nav id="main-menu-mobile" class="main-menu-mobile" inert>
   {% assign current_lang = site.language_default %}
   {% if page.url %}
     {% for l in site.languages %}
@@ -37,4 +37,4 @@
     </li>
     {% endfor %}
   </ul>
-</div>
+</nav>

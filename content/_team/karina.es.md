@@ -1,7 +1,7 @@
 ---
 title: "Karina Rivera"
 image: "images/team/karina.png"
-jobtitle: "General Member"
+jobtitle: "Miembro general"
 weight: 7
 translation_reference: team-karina
 permalink: /es/team/karina/

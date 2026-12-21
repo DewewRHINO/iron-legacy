@@ -1,6 +1,9 @@
 ---
+title: Contact Information
+layout: page
+translation_reference: contact
+permalink: /contact/
+---
 
-### 📞 Contact Information
-
-- **Phone:** (323) 621-5963
-- **Email:** [ironlegacyfoundation@gmail.com](mailto:ironlegacyfoundation@gmail.com)
+- **Phone:** {{ site.data.contact.phone }}
+- **Email:** [{{ site.data.contact.email }}](mailto:{{ site.data.contact.email }})

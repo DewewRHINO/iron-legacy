@@ -1,0 +1,14 @@
+{%- assign deadline = site.data.scholarship.deadline -%}
+{%- if page.url contains '/es/' -%}
+  {%- if deadline -%}
+    {%- assign months = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre' | split: ',' -%}
+    {%- assign month = deadline | date: '%m' | minus: 1 -%}
+    Fecha límite: <time datetime="{{ deadline }}">{{ deadline | date: '%-d' }} de {{ months[month] }} de {{ deadline | date: '%Y a las %-I:%M %p' }} (hora del Pacífico)</time>
+  {%- else -%}
+    Fecha límite por anunciar
+  {%- endif -%}
+{%- elsif deadline -%}
+  Deadline: <time datetime="{{ deadline }}">{{ deadline | date: '%B %-d, %Y at %-I:%M %p' }} Pacific time</time>
+{%- else -%}
+  Deadline to be announced
+{%- endif -%}

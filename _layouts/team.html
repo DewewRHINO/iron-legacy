@@ -7,8 +7,8 @@ bodyClass: "page-team"
   <div class="row justify-content-start">
     <div class="col-12 col-md-8">
       <div class="team team-single">
-        <p>test</p>
         <h1 class="title">{{page.title}}</h1>
+        {% if page.jobtitle %}<p class="lead">{{ page.jobtitle }}</p>{% endif %}
         <div class="content">{{content}}</div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 ---
 title: "Jessica Leung"
 image: "images/team/jessica.jpg"
-jobtitle: "General Member"
+jobtitle: "Miembro general"
 weight: 6
 translation_reference: team-jessica
 permalink: /es/team/jessica/

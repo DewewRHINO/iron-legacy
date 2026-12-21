@@ -69,5 +69,5 @@
 
 <div class="language-toggle">
   {% assign other_label = site.data.translations | where: "code", other_lang.code | first %}
-  <a id="language-toggle-button" class="btn btn-sm" href="{{ target_url | relative_url }}" data-target-lang="{{ other_lang.code }}" aria-label="Switch to {{ other_label.name | default: other_lang.name | default: other_lang.code }}">{{ other_label.name | default: other_lang.name | default: other_lang.code }}</a>
+  <a id="language-toggle-button" class="btn btn-sm" href="{{ target_url | relative_url }}" data-target-lang="{{ other_lang.code }}" hreflang="{{ other_lang.code }}" lang="{{ other_lang.code }}">{{ other_label.name | default: other_lang.name | default: other_lang.code }}</a>
 </div>

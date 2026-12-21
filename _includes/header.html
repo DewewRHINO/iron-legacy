@@ -1,4 +1,4 @@
-<div class='header sticky-md-top'>
+<header class="header sticky-lg-top">
   <div class="container">
     {% assign home_link = '/' %}
     {% if page.url and page.url contains '/es/' %}
@@ -11,7 +11,7 @@
       <a href="{{ home_link | relative_url }}"><img width="{{ site.logo.mobile_width }}" height="{{ site.logo.mobile_height }}" alt="{{ site.title }}" src="{{ site.logo.mobile | relative_url }}" /></a>
     </div>
     {% include main-menu.html %}
-    {% include hamburger.html %}
     {% include language-switcher.html %}
+    {% include hamburger.html %}
   </div>
-</div>
+</header>

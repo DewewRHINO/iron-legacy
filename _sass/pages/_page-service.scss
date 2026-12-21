@@ -26,6 +26,7 @@
   .donate-title {
     font-size: 2.25rem;
     line-height: 1.15;
+    text-wrap: balance;
     margin-bottom: 1rem;
   }
 
@@ -176,6 +177,14 @@
     margin-top: auto;
     display: flex;
     justify-content: flex-start;
+
+    @include media-breakpoint-down(sm) {
+      .btn-donate {
+        width: 100%;
+        min-width: 0;
+        line-height: 1.45;
+      }
+    }
   }
 
   .donate-benefits {
@@ -238,6 +247,13 @@
 
   .faq-accordion {
     max-width: 980px;
+    overflow-wrap: anywhere;
+  }
+
+  .faq-intro {
+    font-size: 1.125rem;
+    color: rgba(0, 0, 0, 0.72);
+    margin-bottom: 2rem;
   }
 
   .faq-section {
@@ -253,12 +269,13 @@
   .faq-section summary {
     cursor: pointer;
     list-style: none;
-    padding: 1rem 1.25rem;
+    padding: 1rem clamp(1rem, 3vw, 1.5rem);
     font-weight: 700;
-    color: rgba(0, 0, 0, 0.78);
+    color: $primary;
     background: #f6efe6;
     border-bottom: 1px solid rgba(15, 23, 42, 0.06);
-    font-size: 1.25rem;
+    font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+    line-height: 1.4;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -271,7 +288,7 @@
   }
 
   .faq-section summary:focus-visible {
-    outline: 3px solid rgba(201, 161, 58, 0.35);
+    outline: 3px solid $primary;
     outline-offset: -3px;
   }
 
@@ -280,66 +297,80 @@
   }
 
   .faq-section summary::after {
-    content: "▾";
-    font-size: 1rem;
-    color: rgba(0, 0, 0, 0.55);
+    content: "";
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    transform: rotate(45deg);
     transition: transform 160ms ease;
   }
 
-  .faq-section[open] summary {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-  }
-
   .faq-section[open] summary::after {
-    transform: rotate(180deg);
+    transform: rotate(225deg);
   }
 
   .faq-section-body {
-    padding: 1.05rem 1.25rem 1.1rem 1.25rem;
-    font-size: 1.08rem;
-  }
+    padding: clamp(1rem, 3vw, 1.5rem);
+    font-size: clamp(1rem, 2vw, 1.08rem);
 
-  .faq-section-body h4 {
-    margin-top: 1.15rem;
-    margin-bottom: 0.55rem;
-    font-size: 1.15rem;
-    line-height: 1.3;
-  }
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.16em;
+      font-weight: 700;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
 
-  .faq-section-body h4:first-child {
-    margin-top: 0;
-  }
+    h2:not(:first-child) {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba($primary, 0.12);
+    }
 
-  .faq-section-body p {
-    color: rgba(0, 0, 0, 0.68);
-    margin-bottom: 0.75rem;
-  }
+    p, li {
+      color: rgba(0, 0, 0, 0.75);
+    }
 
-  .faq-section-body ul {
-    color: rgba(0, 0, 0, 0.68);
-    margin-bottom: 0.9rem;
-  }
+    p, ul {
+      margin-bottom: 0.75rem;
+    }
 
-  .faq-section-body ul ul {
-    margin-top: 0.45rem;
-    margin-bottom: 0.25rem;
-  }
+    li {
+      margin-left: 1.2em;
+    }
 
-  .faq-section-left .faq-section-body {
-    text-align: left !important;
-  }
+    li::marker {
+      color: $primary;
+    }
 
-  .faq-section-left .faq-section-body ul {
-    margin-top: 0.35rem;
-    padding-left: 1.25rem;
-  }
+    ul ul {
+      list-style: circle;
+      margin: 0.45rem 0;
+    }
 
-  .faq-section-left .faq-section-body p,
-  .faq-section-left .faq-section-body li,
-  .faq-section-left .faq-section-body h4 {
-    text-align: left !important;
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    .privacy-request {
+      display: inline-block;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      background: $primary;
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      text-wrap: balance;
+      text-decoration: none;
+
+      &:hover, &:focus {
+        background: darken($primary, 8%);
+        text-decoration: underline;
+      }
+    }
   }
 
   .apply-hero {
@@ -362,6 +393,7 @@
     border-radius: 999px;
     font-weight: 700;
     font-size: 0.9rem;
+    line-height: 1.45;
     margin-bottom: 0.9rem;
   }
 
@@ -373,11 +405,12 @@
 
   .apply-hero-deadline {
     color: rgba(0, 0, 0, 0.68);
-    margin-bottom: 1.1rem;
+    margin-bottom: 0;
   }
 
   .apply-hero-cta {
     display: flex;
+    margin-top: 1.1rem;
     justify-content: flex-start;
   }
 

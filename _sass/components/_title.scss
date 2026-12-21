@@ -1,7 +1,8 @@
 .title {
   color: $black;
-  font-size: 48px;
+  font-size: clamp(2rem, 6vw, 3rem);
   line-height: 1.2;
+  text-wrap: balance;
   @include media-breakpoint-up(lg) {
     font-size: 50px;
   }

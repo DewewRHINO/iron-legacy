@@ -1,7 +1,7 @@
 ---
 title: "Jacob Jayme"
 image: "images/team/jacob.png"
-jobtitle: "General Member"
+jobtitle: "Miembro general"
 weight: 4
 translation_reference: team-jacob
 permalink: /es/team/jacob/

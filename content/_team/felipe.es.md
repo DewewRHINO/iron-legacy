@@ -1,7 +1,7 @@
 ---
 title: "Felipe Aceves"
 image: "images/team/felipe.png"
-jobtitle: "General Member"
+jobtitle: "Miembro general"
 weight: 3
 translation_reference: team-felipe
 permalink: /es/team/felipe/

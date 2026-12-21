@@ -1,0 +1,33 @@
+{% assign scholarship = site.data.scholarship %}
+<div class="apply-hero">
+  {% if page.url contains '/es/' %}
+    <div class="apply-hero-badge">
+      {% if scholarship.application_url %}Solicitudes abiertas para {{ scholarship.year }}{% else %}Las solicitudes para {{ scholarship.year }} aún no están abiertas{% endif %}
+    </div>
+    <p class="apply-hero-award"><strong>Beca de $500</strong> para estudiantes de último año de preparatoria en la comunidad de La Puente.</p>
+    {% assign apply_label = "Solicitar la beca" %}
+  {% else %}
+    <div class="apply-hero-badge">
+      {% if scholarship.application_url %}{{ scholarship.year }} applications are open{% else %}{{ scholarship.year }} applications are not yet open{% endif %}
+    </div>
+    <p class="apply-hero-award"><strong>$500 scholarship</strong> for high school seniors in the La Puente community.</p>
+    {% assign apply_label = "Apply" %}
+  {% endif %}
+  <p class="apply-hero-deadline">
+    <strong>{% include scholarship-deadline.html %}</strong>
+    {% unless scholarship.application_url %}
+      <br>
+      {% if page.url contains '/es/' %}
+        Publicaremos aquí el enlace a la solicitud cuando se abra la convocatoria.
+      {% else %}
+        The application link will appear here when applications open.
+      {% endif %}
+    {% endunless %}
+  </p>
+  {% if scholarship.application_url %}
+    <div class="apply-hero-cta">
+      <a class="btn btn-apply" href="{{ scholarship.application_url | escape }}" target="_blank" rel="noopener noreferrer">{{ apply_label }}</a>
+    </div>
+  {% endif %}
+</div>
+{% include countdown.html %}

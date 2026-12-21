@@ -1,10 +1,8 @@
 ---
 title: "Luis Velasquez"
 image: "images/team/luis.png"
-jobtitle: "President"
+jobtitle: "Director Financiero"
 weight: 9
 translation_reference: team-luis-v
 permalink: /es/team/luis-v/
 ---
-
-Preside la fundación y supervisa las operaciones generales y estrategia.

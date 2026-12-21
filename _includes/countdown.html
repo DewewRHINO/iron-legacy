@@ -1,23 +1,22 @@
-{% assign countdown_lang = include.page_language | default: page.language | default: page.lang | default: "en" %}
-{% if countdown_lang == "es" %}
-  {% assign countdown_title = "Solicitudes cierran el 13 de abril de 2026" %}
+{% if site.data.scholarship.deadline %}
+{% if page.url contains '/es/' %}
+  {% assign countdown_title = "Tiempo para enviar la solicitud" %}
   {% assign label_days = "Días" %}
   {% assign label_hours = "Horas" %}
   {% assign label_minutes = "Minutos" %}
   {% assign label_seconds = "Segundos" %}
 {% else %}
-  {% assign countdown_title = "Applications close April 13, 2026" %}
+  {% assign countdown_title = "Time left to apply" %}
   {% assign label_days = "Days" %}
   {% assign label_hours = "Hours" %}
   {% assign label_minutes = "Minutes" %}
   {% assign label_seconds = "Seconds" %}
 {% endif %}
 
-<link rel="stylesheet" href="/assets/css/countdown.css">
+<link rel="stylesheet" href="{{ '/assets/css/countdown.css' | relative_url }}">
 
 <div class="countdown-outer">
-  <div class="countdown-title">{{ countdown_title }}</div>
-  <div id="countdown-clock" class="countdown-clock" aria-label="Countdown">
+  <div id="countdown-clock" class="countdown-clock" role="timer" aria-label="{{ countdown_title }}" data-deadline="{{ site.data.scholarship.deadline }}">
     <div class="countdown-segment"><span id="countdown-days">0</span><span class="label">{{ label_days }}</span></div>
     <div class="countdown-segment"><span id="countdown-hours">0</span><span class="label">{{ label_hours }}</span></div>
     <div class="countdown-segment"><span id="countdown-minutes">0</span><span class="label">{{ label_minutes }}</span></div>
@@ -25,4 +24,5 @@
   </div>
 </div>
 
-<script src="/assets/js/countdown.js"></script>
+<script src="{{ '/assets/js/countdown.js' | relative_url }}" defer></script>
+{% endif %}

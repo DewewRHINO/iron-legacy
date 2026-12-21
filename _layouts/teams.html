@@ -3,10 +3,10 @@ layout: default
 bodyClass: "page-teams"
 ---
 
-<div class="intro">
+<div class="intro pt-6 pt-md-10 pb-2">
     <div class="container">
         <div class="row justify-content-start">
-            <div class="col-12 col-md-7 col-lg-6 order-2 order-md-1">
+            <div class="col-12{% if page.intro_image %} col-md-7 col-lg-6 order-2 order-md-1{% endif %}">
                 {{ content }}
             </div>
             {% if page.intro_image %}
@@ -18,7 +18,7 @@ bodyClass: "page-teams"
     </div>
 </div>
 
-<div class="container pt-6 pb-6">
+<div class="container pb-6">
     <div class="row">
         {% assign promoted_refs = "team-angel-a,team-luis-v,team-nubia" | split: "," %}
         {% for ref in promoted_refs %}
@@ -39,7 +39,7 @@ bodyClass: "page-teams"
             {% endif %}
           {% endfor %}
           {% if doc %}
-            <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <div class="col-12 col-md-4 mb-4">
               <div class="team team-card h-100">
                   {% assign render = doc %}
                   {% assign turl = doc.url %}
@@ -55,17 +55,20 @@ bodyClass: "page-teams"
                       <a target="_blank" href="{{ render.linkedinurl }}" rel="noreferrer">LinkedIn</a>
                       {% endif %}
                   </div>
-                  <div class="team-content">{{ render.excerpt | truncate: 120 }}</div>
+                  {% assign excerpt = render.excerpt | strip %}
+                  {% if excerpt != empty %}
+                  <div class="team-content">{{ excerpt | truncate: 120 }}</div>
+                  {% endif %}
               </div>
           </div>
           {% endif %}
         {% endfor %}
     </div>
-    <div class="row pt-6 pb-6">
+    <div class="row">
         {% assign teams = site.team | where: "promoted", false | sort: "weight" %}
         {% for team in teams %}
           {% if page.url and page.url contains '/es/' %}
-              <div class="col-12 col-md-6 col-lg-4 mb-4">
+              <div class="col-12 col-md-4 mb-4">
                 <div class="team team-card h-100">
                       {% assign render = team %}
                       {% assign turl = team.url %}
@@ -93,7 +96,7 @@ bodyClass: "page-teams"
               </div>
           {% else %}
             {% unless team.url contains '/es/' %}
-                    <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="col-12 col-md-4 mb-4">
                       <div class="team team-card h-100">
                       {% assign render = team %}
                       {% assign turl = team.url %}

@@ -1,2 +1,33 @@
 .page-home {
+  @include media-breakpoint-up(md) {
+    .intro-image-absolute {
+      top: 50%;
+      bottom: auto;
+      left: -12%;
+      width: 140%;
+      margin: 0;
+      transform: translateY(-57%);
+      pointer-events: none;
+    }
+  }
+
+  .scholarship-notice {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.25rem;
+    margin: 1.5rem 0 1rem;
+    padding: 0.9rem 1.1rem;
+    border-left: 4px solid $secondary;
+    background: #f6efe6;
+    color: $primary;
+    line-height: 1.45;
+
+    a {
+      justify-self: start;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+  }
 }

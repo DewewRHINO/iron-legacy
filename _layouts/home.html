@@ -3,18 +3,20 @@ layout: default
 bodyClass: "page-home"
 ---
 
-{% assign page_language = page.collection | default: page.language | default: "none" %}
-
-{%- comment -%} We'll look up translations per language inside the loop below; remove global `page_translations` to avoid where_exp compare issues {%- endcomment -%}
-
-
-
   <div class="intro">
     <div class="container">
       <div class="row justify-content-start">
         <div class="col-12 col-md-7 col-lg-6 order-2 order-md-1">
           {{ content }}
-          {% include countdown.html page_language=page_language %}
+          <div class="scholarship-notice">
+            {% if page.url contains '/es/' %}
+              <a href="{{ '/es/services/apply/' | relative_url }}">Beca {{ site.data.scholarship.year }}</a>
+            {% else %}
+              <a href="{{ '/services/apply/' | relative_url }}">{{ site.data.scholarship.year }} scholarship</a>
+            {% endif %}
+            <span>{% include scholarship-deadline.html %}</span>
+          </div>
+          {% include countdown.html %}
           {% if page.show_call_box %}
           {% include call.html show_button=true %}
           {% endif %}

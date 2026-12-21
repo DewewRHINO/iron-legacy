@@ -6,8 +6,6 @@ description: "(Español) Contáctanos"
 permalink: /es/contact/
 ---
 
-# Contacto
-
-Para consultas o donaciones, escríbenos a: ironlegacyfoundation@gmail.com
+Para consultas o donaciones, escríbenos a [{{ site.data.contact.email }}](mailto:{{ site.data.contact.email }}).
 
 También puedes seguirnos en nuestras redes sociales para actualizaciones y eventos.

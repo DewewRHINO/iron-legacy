@@ -1,0 +1,5 @@
+year: 2027
+# When confirmed, use a quoted ISO 8601 timestamp with the Pacific UTC offset.
+deadline: null
+# Add the new form URL only when applications open.
+application_url: null

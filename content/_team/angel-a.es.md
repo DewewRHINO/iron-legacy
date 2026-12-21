@@ -1,7 +1,7 @@
 ---
 title: "Angel Avalos"
 image: "images/team/angel.png"
-jobtitle: "Director Financiero"
+jobtitle: "Presidente"
 promoted: true
 weight: 1
 translation_reference: team-angel-a
